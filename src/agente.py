@@ -133,7 +133,7 @@ def consultar_ollama(mensajes):
         respuesta.raise_for_status()
         return respuesta.json()["message"]["content"]
     except requests.exceptions.RequestException:
-        print("Ollama no está disponible. Ejecute Ollama serve y verifique el modelo")
+        print("Ollama no está disponible. Ejecute 'Ollama serve' y verifique el modelo")
         return None
 
 # Descripción de la función: comprueba si el servidor de Ollama responde.
@@ -159,9 +159,8 @@ def explicar_resultado(consulta, resumen):
         "Eres un asistente que explica resultados del algoritmo de Dijkstra. "
         "Usa SOLO los datos entregados. No calcules rutas ni cambies ningún "
         "número. Escribe la ruta con el formato P -> B -> D. "
-        "Si existe_ruta es false, di que no existe ruta. "
-        "Responde en español, en pocas frases."
-        "La ruta de menor costo de ORIGEN a DESTINO es RUTA con costo COSTO."
+        "Responde en español, en pocas frases. "
+        "La ruta de menor costo de ORIGEN a DESTINO es RUTA con costo COSTO. "
         "Reemplaza ORIGEN, DESTINO, RUTA (usa ruta_texto) y COSTO (usa costo). "
         "Si existe_ruta es false, di que no existe ruta."
     )
@@ -210,9 +209,6 @@ def analizar_codigo(ruta_archivo):
 #   del modelo con P -> B -> D -> F -> V y costo 1310.
 def main():
     g = crear_grafo_original()
-    if not ollama_activo():
-        print("Aviso: Ollama no está activo. Ejecute 'ollama serve'. "
-        "Las consultas no tendrán explicación.")
     while(True):
         print("\n=== Agente de rutas ===")
         print("1. Consultar ruta")
@@ -245,7 +241,12 @@ def main():
             g = crear_grafo_original()
             print("Grafo restaurado a su estado original.")
         elif opcion == "4":
-            observaciones = analizar_codigo("src/dijkstra.py")
+            ruta = input("Archivo a analizar (ej. src/grafo.py): ").strip()
+            try:
+                observaciones = analizar_codigo(ruta)
+            except OSError:
+                print("No se pudo abrir el archivo:", ruta)
+                continue
             if observaciones is not None:
                 print("Observaciones del modelo:")
                 print(observaciones)
