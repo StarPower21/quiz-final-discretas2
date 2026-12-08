@@ -1,0 +1,16 @@
+﻿consulta,origen,destino,cambios_de_peso,ruta_python,costo_python,respuesta_agente,resultado
+1,P,V,ninguno,P -> B -> D -> F -> V,1310,La ruta de menor costo de P a V es P -> B -> D -> F -> V con un costo de 1310.,correcto
+2,V,P,ninguno,V -> F -> D -> B -> P,1310,La ruta de menor costo de V a P es V -> F -> D -> B -> P con un costo de 1310.,correcto
+3,A,E,ninguno,A -> D -> E,900,La ruta de menor costo de A a E es A -> D -> E con un costo de 900.,correcto
+4,C,V,ninguno,C -> D -> F -> V,820,La ruta de menor costo de C a V es C -> D -> F -> V con un costo de 820.,correcto
+5,B,F,ninguno,B -> D -> F,400,La ruta de menor costo de B a F es B -> D -> F con un costo de 400.,correcto
+6,P,C,ninguno,P -> A -> C,750,La ruta de menor costo de P a C es P -> A -> C con un costo de 750.,correcto
+7,D,V,ninguno,D -> F -> V,570,La ruta de menor costo de D a V es D -> F -> V con un costo de 570.,correcto
+8,A,V,ninguno,A -> D -> F -> V,1170,La ruta de menor costo de A a V es A -> D -> F -> V con un costo de 1170.,correcto
+9,P,E,ninguno,P -> B -> E,1020,La ruta de menor costo de P a E es P -> B -> E con un costo de 1020.,correcto
+10,P,V,D-F=500,P -> B -> E -> V,1370,La ruta de menor costo de P a V es P -> B -> E -> V con un costo de 1370.,correcto
+11,C,V,D-F=500,C -> F -> V,840,La ruta de menor costo de C a V es C -> F -> V con un costo de 840.,correcto
+12,P,V,"D-F=500, B-D=100",P -> B -> D -> E -> V,1270,La ruta de menor costo de P a V es P -> B -> D -> E -> V con un costo de 1270.,correcto
+13,E,V,E-V=1000,E -> F -> V,640,La ruta de menor costo de E a V es E -> F -> V con un costo de 640.,correcto
+
+Precisión (%),100.0
