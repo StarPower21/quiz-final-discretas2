@@ -11,9 +11,10 @@
 # por Dijkstra con la respuesta del agente y calcula la precisión (%).
 
 import csv
+import sys
 
 from agente import (ejecutar_dijkstra,
-                    resumen_para_modelo, explicar_resultado, ollama_activo)
+                    resumen_para_modelo, responder_consulta, ollama_activo)
 from grafo import crear_grafo_original, cambiar_peso
 
 # Cada caso: (origen, destino, cambios de peso)
@@ -57,50 +58,73 @@ def es_correcta(respuesta, resultado):
         return False
     ruta = " -> ".join(resultado["ruta"])
     costo = str(resultado["costo"])
-    return ruta in respuesta and costo in respuesta
 
-if not ollama_activo():
-    print("Ollama no está disponible. Ejecute 'ollama serve' y reintente.")
-    exit()
+    # Separar la respuesta en "palabras" quitando signos de puntuación
+    numeros = [p.strip("¿?¡!.,;:()[]") for p in respuesta.split()]
 
-# Ciclo principal: una vuelta por caso.
-filas = []
-correctas = 0
+    return ruta in respuesta and costo in numeros
 
-for numero, (origen, destino, cambios) in enumerate(CASOS, start=1):
-    g = armar_grafo(cambios)                              
-    resultado = ejecutar_dijkstra(g, origen, destino)     
-    resumen = resumen_para_modelo(resultado, origen, destino)
-    pregunta = f"Ruta de menor costo entre {origen} y {destino}"
-    respuesta = explicar_resultado(pregunta, resumen)     
-    correcta = es_correcta(respuesta, resultado)            
+# Descripción de la función: ejecuta todos los casos de CASOS, compara la
+#   respuesta del agente con el resultado de Dijkstra, guarda la tabla en
+#   consistencia_agente.csv e imprime la precisión (%).
+# Parámetros: ninguno.
+# Resultado: no retorna nada; escribe el CSV e imprime por consola.
+# Ejemplo: main() -> "Precisión (%) = 100.0"
+def main():
+    if not ollama_activo():
+        print("Ollama no está disponible. Ejecute 'ollama serve' y reintente.")
+        sys.exit()
 
-    if respuesta is None:
-        print(f"Consulta {numero}: Ollama no respondió. Se cancela la prueba.")
-        exit()
-    if correcta:
-        correctas += 1
-        estado = "correcto"
-    else:
-        estado = "incorrecto"
+    # Ciclo principal: una vuelta por caso.
+    filas = []
+    correctas = 0
 
-    print(numero, origen, destino, estado)
+    for numero, (origen, destino, cambios) in enumerate(CASOS, start=1):
+        g = armar_grafo(cambios)                              
+        resultado = ejecutar_dijkstra(g, origen, destino)     
+        resumen = resumen_para_modelo(resultado, origen, destino, 0.0)
+        pregunta = f"Ruta de menor costo entre {origen} y {destino}"
+        respuesta = responder_consulta(pregunta, resumen)
+        correcta = es_correcta(respuesta, resultado)            
 
-    texto_cambios = ", ".join(f"{u}-{v}={peso}" for u, v, peso in cambios) or "ninguno"
+        if respuesta is None:
+            print(f"Consulta {numero}: Ollama no respondió. Se cancela la prueba.")
+            sys.exit()
+        if correcta:
+            correctas += 1
+            estado = "correcto"
+        else:
+            estado = "incorrecto"
 
-    filas.append([numero, origen, destino, texto_cambios,
-                  " -> ".join(resultado["ruta"]), resultado["costo"],
-                  (respuesta or "").replace("\n", " "), estado])
+        print(numero, origen, destino, estado)
 
-# Guardar la tabla
-with open("resultados/consistencia_agente.csv", "w", newline="",
-          encoding="utf-8-sig") as archivo:
-    escritor = csv.writer(archivo)
-    escritor.writerow(["consulta", "origen", "destino", "cambios_de_peso",
-                       "ruta_python", "costo_python", "respuesta_agente",
-                       "resultado"])
-    escritor.writerows(filas)
-    escritor.writerow([])
-    escritor.writerow(["Precisión (%)", correctas / len(CASOS) * 100])
+        texto_cambios = ", ".join(f"{u}-{v}={peso}" for u, v, peso in cambios) or "ninguno"
 
-print("Precisión (%) =", correctas / len(CASOS) * 100)
+        filas.append([numero, origen, destino, texto_cambios,
+                    " -> ".join(resultado["ruta"]), resultado["costo"],
+                    (respuesta or "").replace("\n", " "), estado])
+
+    # Guardar la tabla
+    with open("consistencia_agente.csv", "w", newline="",
+            encoding="utf-8-sig") as archivo:
+        escritor = csv.writer(archivo)
+        escritor.writerow(["consulta", "origen", "destino", "cambios_de_peso",
+                        "ruta_python", "costo_python", "respuesta_agente",
+                        "resultado"])
+        escritor.writerows(filas)
+        escritor.writerow([])
+        escritor.writerow(["Precisión (%)", correctas / len(CASOS) * 100])
+
+    # Descripción de la función: ejecuta todos los casos de CASOS, compara la
+    #   respuesta del agente con el resultado de Dijkstra, guarda la tabla en
+    #   resultados/consistencia_agente.csv e imprime la precisión (%).
+    # Parámetros: ninguno.
+    # Resultado: no retorna nada; escribe el CSV e imprime por consola.
+    # Ejemplo: main() -> "Precisión (%) = 100.0"
+    def main():
+        print("hola")
+
+    print("Precisión (%) =", correctas / len(CASOS) * 100)
+
+if __name__ == "__main__":
+    print("hello")
