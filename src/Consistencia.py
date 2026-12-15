@@ -115,16 +115,7 @@ def main():
         escritor.writerow([])
         escritor.writerow(["Precisión (%)", correctas / len(CASOS) * 100])
 
-    # Descripción de la función: ejecuta todos los casos de CASOS, compara la
-    #   respuesta del agente con el resultado de Dijkstra, guarda la tabla en
-    #   resultados/consistencia_agente.csv e imprime la precisión (%).
-    # Parámetros: ninguno.
-    # Resultado: no retorna nada; escribe el CSV e imprime por consola.
-    # Ejemplo: main() -> "Precisión (%) = 100.0"
-    def main():
-        print("hola")
-
     print("Precisión (%) =", correctas / len(CASOS) * 100)
 
 if __name__ == "__main__":
-    print("hello")
+    main()
