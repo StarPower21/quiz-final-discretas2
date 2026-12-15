@@ -11,11 +11,16 @@
 # por Dijkstra con la respuesta del agente y calcula la precisión (%).
 
 import csv
+import os
 import sys
 
 from agente import (ejecutar_dijkstra,
                     resumen_para_modelo, responder_consulta, ollama_activo)
 from grafo import crear_grafo_original, cambiar_peso
+
+# Ruta donde se guarda la tabla de consistencia (carpeta resultados/ del proyecto).
+RUTA_CSV = os.path.join(os.path.dirname(__file__), "..", "resultados",
+                        "consistencia_agente.csv")
 
 # Cada caso: (origen, destino, cambios de peso)
 CASOS = [
@@ -105,7 +110,7 @@ def main():
                     (respuesta or "").replace("\n", " "), estado])
 
     # Guardar la tabla
-    with open("consistencia_agente.csv", "w", newline="",
+    with open(RUTA_CSV, "w", newline="",
             encoding="utf-8-sig") as archivo:
         escritor = csv.writer(archivo)
         escritor.writerow(["consulta", "origen", "destino", "cambios_de_peso",
@@ -115,16 +120,7 @@ def main():
         escritor.writerow([])
         escritor.writerow(["Precisión (%)", correctas / len(CASOS) * 100])
 
-    # Descripción de la función: ejecuta todos los casos de CASOS, compara la
-    #   respuesta del agente con el resultado de Dijkstra, guarda la tabla en
-    #   resultados/consistencia_agente.csv e imprime la precisión (%).
-    # Parámetros: ninguno.
-    # Resultado: no retorna nada; escribe el CSV e imprime por consola.
-    # Ejemplo: main() -> "Precisión (%) = 100.0"
-    def main():
-        print("hola")
-
     print("Precisión (%) =", correctas / len(CASOS) * 100)
 
 if __name__ == "__main__":
-    print("hello")
+    main()

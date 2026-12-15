@@ -3,7 +3,6 @@
 # Integrante3: Juan Alejandro Marquez – 202559853
 #
 # Docente: Luis Germán Toro Pareja
-# Número de grupo:
 # Laboratorio 5 (Quiz final)
 
 # Propósito: implementación del algoritmo de Dijkstra para
@@ -243,7 +242,8 @@ def mostrar_resultado(resultado):
     print("Distancias:", resultado["distancias"])
     print("Predecesores:", resultado["predecesores"])
 
-
+# Demostración: resuelve P -> V en el grafo original con las dos versiones de
+# Dijkstra e imprime ruta, costo, orden de extracción y predecesores.
 if __name__ == "__main__":
     from grafo import crear_grafo_original
 
