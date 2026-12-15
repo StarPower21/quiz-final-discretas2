@@ -3,7 +3,6 @@
 # Integrante3: Juan Alejandro Marquez – 202559853
 #
 # Docente: Luis Germán Toro Pareja
-# Número de grupo:
 # Laboratorio 5 (Quiz final)
 
 # Propósito: prueba de consistencia del agente. Ejecuta varias consultas
