@@ -3,7 +3,6 @@
 # Integrante3: Juan Alejandro Marquez – 202559853
 #
 # Docente: Luis Germán Toro Pareja
-# Número de grupo:
 # Laboratorio 5 (Quiz final)
 
 # Propósito: agente de IA local por consola usando Ollama
@@ -173,8 +172,8 @@ def consultar_ollama(mensajes):
         respuesta = requests.post(URL_OLLAMA, json=datos, timeout=300)
         respuesta.raise_for_status()
         return respuesta.json()["message"]["content"]
-    except requests.exceptions.RequestException:
-        print("Ollama no está disponible. Ejecute 'Ollama serve' y verifique el modelo")
+    except requests.exceptions.RequestException as error:
+        print("Error al consultar Ollama:", error)
         return None
 
 # Descripción de la función: comprueba si el servidor de Ollama responde.
@@ -208,16 +207,21 @@ def arista_en_ruta(consulta, ruta_texto):
             return u, v, False
     return None
 
-# Descripción de la función: arma el mensaje del sistema con los datos de la
-#   última ruta calculada por Python (y los tiempos si la consulta los pide) y
-#   envía la consulta al modelo local para que la explique sin alterar resultados.
+# Descripción de la función: responde una consulta usando la última ruta
+#   guardada. Arma el mensaje del sistema con los datos de Python y tiene tres
+#   casos: (1) si la consulta cambia el peso de una arista (por ejemplo D-F),
+#   Python devuelve directamente la frase sin usar el modelo; (2) si pregunta
+#   por tiempos, el modelo explica el concepto y Python agrega al final los
+#   valores medidos; (3) en los demás casos el modelo redacta con los datos
+#   entregados por Python, sin alterarlos.
 # Parámetros:
 #   consulta -> pregunta del usuario (str).
 #   resumen  -> diccionario creado por resumen_para_modelo, o None si aún no
 #               se ha calculado ninguna ruta.
-# Resultado: texto de la respuesta del modelo (str), o None si Ollama falló.
-# Ejemplo: responder_consulta("¿Cuál es el costo total?", resumen) ->
-#   "La ruta de menor costo de P a V es P -> B -> D -> F -> V con costo total de 1310."
+# Resultado: texto de la respuesta (str), o None si Ollama falló.
+# Ejemplo: responder_consulta("¿Cuál es el costo total?", resumen)
+#          -> "La ruta de menor costo de P a V es P -> B -> D -> F -> V con
+#              costo total de 1310."
 def responder_consulta(consulta, resumen):
     valores = None
     if resumen is None:

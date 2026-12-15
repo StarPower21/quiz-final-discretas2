@@ -3,7 +3,6 @@
 # Integrante3: Juan Alejandro Marquez – 202559853
 #
 # Docente: Luis Germán Toro Pareja
-# Número de grupo:
 # Laboratorio 5 (Quiz final)
 
 # Propósito: prueba de consistencia del agente. Ejecuta varias consultas
@@ -11,11 +10,16 @@
 # por Dijkstra con la respuesta del agente y calcula la precisión (%).
 
 import csv
+import os
 import sys
 
 from agente import (ejecutar_dijkstra,
                     resumen_para_modelo, responder_consulta, ollama_activo)
 from grafo import crear_grafo_original, cambiar_peso
+
+# Ruta donde se guarda la tabla de consistencia (carpeta resultados/ del proyecto).
+RUTA_CSV = os.path.join(os.path.dirname(__file__), "..", "resultados",
+                        "consistencia_agente.csv")
 
 # Cada caso: (origen, destino, cambios de peso)
 CASOS = [
@@ -105,7 +109,7 @@ def main():
                     (respuesta or "").replace("\n", " "), estado])
 
     # Guardar la tabla
-    with open("consistencia_agente.csv", "w", newline="",
+    with open(RUTA_CSV, "w", newline="",
             encoding="utf-8-sig") as archivo:
         escritor = csv.writer(archivo)
         escritor.writerow(["consulta", "origen", "destino", "cambios_de_peso",
