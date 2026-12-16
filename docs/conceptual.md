@@ -1,13 +1,7 @@
 # Análisis conceptual de algoritmos
 
-> Según la aclaración del docente, en este proyecto **solo Dijkstra se implementa**.
-> Los siguientes algoritmos se trabajan únicamente con explicación y, si aplica,
-> un ejemplo pequeño hecho a mano (sin código).
-
 ## BFS (búsqueda en anchura)
-<!-- TODO: recorrido por niveles; camino con menor número de aristas en un grafo
-no ponderado o con pesos iguales; por qué no garantiza el menor costo en un grafo
-ponderado. Solo explicación conceptual, NO se implementa. -->
+
 ### Idea
 
 BFS explora el grafo por niveles. Primero visita el origen, luego todos sus vecinos directos (nivel 1), luego los vecinos de estos que aún no se hayan visitado (nivel 2), y así sucesivamente. Usa una **cola FIFO** y un registro de vértices visitados.
@@ -45,8 +39,7 @@ El orden de atención de los vecinos puede cambiar qué vértice "descubre" a ot
 
 
 ## DFS (búsqueda en profundidad)
-<!-- TODO: orden de exploración; explicar que no garantiza el camino de menor
-costo. Solo explicación conceptual, NO se implementa. -->
+
 ### Idea
 
 DFS avanza lo más lejos posible por una rama antes de retroceder (*backtracking*). Usa una **pila**, explícita o implícita mediante la recursión, y un registro de vértices visitados.
@@ -76,9 +69,7 @@ Desde P se entra a A (el primer vecino), desde A a C, desde C a D, desde D a B (
 Las aristas del árbol DFS son P–A, A–C, C–D, D–B, B–E, E–F y F–V. Las otras 6 aristas (P–B, A–D, C–F, D–E, D–F y E–V) son de retroceso, y su existencia revela que el grafo tiene ciclos.
 
 ## Kruskal y Prim
-<!-- TODO: árbol de expansión mínima; conectan todos los vértices con costo total
-mínimo pero no resuelven directamente el camino P–V; por qué Kruskal no reemplaza
-a Dijkstra. -->
+
 ### Idea
 
 Ambos resuelven el problema del **árbol de expansión mínima** (AEM): en un grafo conexo, no dirigido y ponderado, elegir el subconjunto de aristas que **conecta todos los vértices**, sin ciclos, con el **menor costo total**. Un árbol con V vértices tiene V − 1 aristas (aquí, 7).
@@ -125,9 +116,7 @@ Con 7 aristas aceptadas el algoritmo se detiene. El AEM es {D–F, B–D, C–D,
 Prim llega al mismo árbol y al mismo costo que Kruskal.
 
 ## Fleury
-<!-- TODO: recorrido euleriano; comprobar condiciones de existencia en el grafo
-del ejercicio (grados de los vértices); busca recorrer aristas, no minimizar
-distancia. -->
+
 ### Idea
 
 Fleury construye un **recorrido euleriano**: un camino que usa **cada arista exactamente una vez**. Si termina donde empezó se llama circuito; si no, camino. Su regla central es no cruzar un **puente** (una arista cuya eliminación desconecta lo que falta por recorrer) salvo que no haya otra opción, y eliminar cada arista una vez recorrida. Su complejidad es aproximadamente O(E²).
@@ -156,8 +145,7 @@ Fleury solo se ocupa de cubrir todas las aristas; no considera los pesos. Si exi
 
 
 ## Flujo máximo
-<!-- TODO: red con capacidades y flujo máximo entre origen y destino (ejemplo
-pequeño); no confundir capacidad con distancia. -->
+
 ### Idea
 
 Una **red de flujo** es un grafo dirigido donde cada arista tiene una **capacidad**, con un vértice **origen** (fuente) y uno **destino** (sumidero). Un flujo es válido si ninguna arista supera su capacidad y, en cada vértice intermedio, lo que entra es igual a lo que sale. El **flujo máximo** es la mayor cantidad que se puede enviar del origen al destino.
