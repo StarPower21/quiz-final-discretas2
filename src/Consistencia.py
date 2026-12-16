@@ -3,6 +3,7 @@
 # Integrante3: Juan Alejandro Marquez – 202559853
 #
 # Docente: Luis Germán Toro Pareja
+# Número de grupo: 51
 # Laboratorio 5 (Quiz final)
 
 # Propósito: prueba de consistencia del agente. Ejecuta varias consultas
@@ -11,6 +12,7 @@
 
 import csv
 import os
+import re
 import sys
 
 from agente import (ejecutar_dijkstra,
@@ -50,23 +52,59 @@ def armar_grafo(cambios):
         cambiar_peso(g, u, v, peso)
     return g
 
-# Descripción de la función: indica si la respuesta del agente contiene la
-#   ruta y el costo que calculó Python.
+# Descripción de la función: busca en un texto las rutas escritas con
+#   flechas, por ejemplo "P -> B -> D".
+# Parámetros:
+#   texto -> respuesta del agente (str).
+# Resultado: lista de rutas; cada ruta es una lista de vértices.
+# Ejemplo: rutas_en_texto("La ruta es P -> B -> D.") -> [["P", "B", "D"]]
+def rutas_en_texto(texto):
+    rutas = []
+    for trozo in re.findall(r"\w+(?:\s*->\s*\w+)+", texto):
+        rutas.append([vertice.strip() for vertice in trozo.split("->")])
+    return rutas
+
+# Descripción de la función: suma los pesos de una ruta en el grafo.
+# Parámetros:
+#   grafo -> diccionario de listas de adyacencia.
+#   ruta  -> lista de vértices consecutivos.
+# Resultado: costo total, o None si algún par seguido no es una arista.
+# Ejemplo: costo_ruta(crear_grafo_original(), ["P", "B", "D"]) -> 740
+def costo_ruta(grafo, ruta):
+    total = 0
+    for u, v in zip(ruta, ruta[1:]):
+        pesos = [peso for vecino, peso in grafo.get(u, []) if vecino == v]
+        if not pesos:
+            return None
+        total += pesos[0]
+    return total
+
+# Descripción de la función: indica si la respuesta del agente es correcta
+#   según el enunciado: el costo debe ser el mínimo que calculó Python y la
+#   ruta debe ir del origen al destino con ese mismo costo. Si hay varias
+#   rutas óptimas, se acepta cualquiera de ellas, no solo la de Python.
 # Parámetros:
 #   respuesta -> texto del agente (str o None).
 #   resultado -> diccionario devuelto por dijkstra.
-# Resultado: True si contiene ambos, False si no.
-# Ejemplo: es_correcta("P -> B con costo 740", r) -> True/False
-def es_correcta(respuesta, resultado):
+#   grafo     -> grafo con el que se calculó el resultado.
+# Resultado: True si la ruta y el costo son correctos, False si no.
+# Ejemplo: es_correcta("P -> B -> D con costo 740", r, g) -> True
+def es_correcta(respuesta, resultado, grafo):
     if respuesta is None:
         return False
-    ruta = " -> ".join(resultado["ruta"])
-    costo = str(resultado["costo"])
+    costo = resultado["costo"]
 
     # Separar la respuesta en "palabras" quitando signos de puntuación
     numeros = [p.strip("¿?¡!.,;:()[]") for p in respuesta.split()]
+    if str(costo) not in numeros:
+        return False
 
-    return ruta in respuesta and costo in numeros
+    origen = resultado["ruta"][0]
+    destino = resultado["ruta"][-1]
+    for ruta in rutas_en_texto(respuesta):
+        if ruta[0] == origen and ruta[-1] == destino and costo_ruta(grafo, ruta) == costo:
+            return True
+    return False
 
 # Descripción de la función: ejecuta todos los casos de CASOS, compara la
 #   respuesta del agente con el resultado de Dijkstra, guarda la tabla en
@@ -89,7 +127,7 @@ def main():
         resumen = resumen_para_modelo(resultado, origen, destino, 0.0)
         pregunta = f"Ruta de menor costo entre {origen} y {destino}"
         respuesta = responder_consulta(pregunta, resumen)
-        correcta = es_correcta(respuesta, resultado)            
+        correcta = es_correcta(respuesta, resultado, g)            
 
         if respuesta is None:
             print(f"Consulta {numero}: Ollama no respondió. Se cancela la prueba.")

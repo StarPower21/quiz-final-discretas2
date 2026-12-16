@@ -3,6 +3,7 @@
 # Integrante3: Juan Alejandro Marquez – 202559853
 #
 # Docente: Luis Germán Toro Pareja
+# Número de grupo: 51
 # Laboratorio 5 (Quiz final)
 
 # Propósito: medir el tiempo de ejecución de las dos versiones de Dijkstra
